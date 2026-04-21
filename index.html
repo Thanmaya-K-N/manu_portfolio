@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manu KN — Project & Program Manager</title>
+  <link rel="stylesheet" href="assets/tailwind.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <style>
+    :root {
+      --color-bg-main: #f5f5f5;
+      --color-bg-white: #ffffff;
+      --color-text-primary: #171717;
+      --color-accent: #c1ff72;
+      --color-accent-dark: #8ab83e;
+      --border-light: rgba(0,0,0,0.06);
+      --border-medium: rgba(0,0,0,0.1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Geist', sans-serif; background: var(--color-bg-main); color: var(--color-text-primary); overflow-x: hidden; }
+
+    .glass-panel { background: rgba(255,255,255,0.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border-light); box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .card-white { background: var(--color-bg-white); border: 1px solid var(--border-light); box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .card-white-hover { background: var(--color-bg-white); border: 1px solid var(--border-light); box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: all 0.4s ease; }
+    .card-white-hover:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.08); border-color: var(--border-medium); transform: translateY(-2px); }
+
+    @keyframes clipIn { 0% { opacity: 0; clip-path: inset(0 0 100% 0); } 100% { opacity: 1; clip-path: inset(0 0 0 0); } }
+    @keyframes fadeUp { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeScale { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+    @keyframes pulseGlow { 0%, 100% { box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 0 20px rgba(193,255,114,0.15); } 50% { box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 0 40px rgba(193,255,114,0.3); } }
+
+    .anim-clip-in { animation: clipIn 1.2s cubic-bezier(0.25,1,0.5,1) both; }
+    .anim-fade-up { animation: fadeUp 0.8s ease-out both; }
+    .anim-fade-scale { animation: fadeScale 0.9s ease-out both; }
+    .delay-100 { animation-delay: 0.1s; } .delay-200 { animation-delay: 0.2s; } .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; } .delay-500 { animation-delay: 0.5s; } .delay-600 { animation-delay: 0.6s; }
+    .delay-700 { animation-delay: 0.7s; } .delay-1000 { animation-delay: 1s; } .delay-1200 { animation-delay: 1.2s; }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .marquee-track { animation: marquee 40s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    .spotlight-card { position: relative; overflow: hidden; }
+    .spotlight-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(800px circle at var(--mouse-x,50%) var(--mouse-y,50%), rgba(193,255,114,0.08), transparent 40%); opacity: 0; transition: opacity 0.5s; pointer-events: none; z-index: 0; }
+    .spotlight-card:hover::before { opacity: 1; }
+    .spotlight-card > * { position: relative; z-index: 1; }
+
+    .timeline-line { position: absolute; left: 20px; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--color-accent), rgba(0,0,0,0.08)); }
+    .timeline-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--color-accent); border: 3px solid var(--color-bg-white); box-shadow: 0 0 0 2px rgba(193,255,114,0.3); position: absolute; left: 15px; top: 6px; }
+
+    .skill-bar { height: 6px; border-radius: 3px; background: rgba(0,0,0,0.06); overflow: hidden; }
+    .skill-bar-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #c1ff72, #8ab83e); width: 0; transition: width 1.5s cubic-bezier(0.25,1,0.5,1); }
+
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--color-accent-dark); transition: width 0.3s ease; }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: #f5f5f5; } ::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 3px; }
+
+    .mobile-menu { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.25,1,0.5,1); }
+    .mobile-menu.open { transform: translateX(0); }
+    .counter { display: inline-block; }
+
+    .tag-hover { transition: all 0.3s ease; }
+    .tag-hover:hover { background: rgba(193,255,114,0.1); border-color: rgba(193,255,114,0.3); transform: translateY(-2px); }
+
+    .toast { transform: translateY(100px); opacity: 0; transition: all 0.4s ease; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    .hero-photo { object-fit: cover; object-position: center 20%; }
+    .section-alt { background: var(--color-bg-white); }
+    .grid-bg { background-image: linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px); background-size: 60px 60px; }
+
+    .btn-primary { background: var(--color-accent); color: #0a0a0a; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 14px rgba(193,255,114,0.35); }
+    .btn-primary:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(193,255,114,0.45); }
+
+    .pulse-glow-card { animation: pulseGlow 4s ease-in-out infinite; }
+
+    @media (max-width: 768px) { .timeline-line { left: 16px; } .timeline-dot { left: 11px; } }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-12 h-16 lg:h-20 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-2 group">
+        <div class="w-9 h-9 rounded-xl bg-stone-900 flex items-center justify-center transition-transform duration-300 group-hover:scale-110"><span class="text-brand-lime font-display font-bold text-sm">MK</span></div>
+        <span class="font-display font-semibold text-stone-900 text-lg tracking-tight">Manu KN</span>
+      </a>
+      <div class="hidden lg:flex items-center gap-8">
+        <a href="#about" class="nav-link text-sm text-stone-500 hover:text-stone-900 transition-colors">About</a>
+        <a href="#experience" class="nav-link text-sm text-stone-500 hover:text-stone-900 transition-colors">Experience</a>
+        <a href="#skills" class="nav-link text-sm text-stone-500 hover:text-stone-900 transition-colors">Skills</a>
+        <a href="#projects" class="nav-link text-sm text-stone-500 hover:text-stone-900 transition-colors">Projects</a>
+        <a href="#certifications" class="nav-link text-sm text-stone-500 hover:text-stone-900 transition-colors">Credentials</a>
+        <a href="#contact" class="ml-4 px-5 py-2.5 btn-primary text-xs rounded-full">Get in Touch</a>
+      </div>
+      <button id="menuToggle" class="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl card-white" aria-label="Menu"><iconify-icon icon="lucide:menu" width="20" class="text-stone-700"></iconify-icon></button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-72 h-full z-[60] bg-white border-l border-stone-100 flex flex-col p-8 pt-24 gap-6">
+    <button id="menuClose" class="absolute top-6 right-6 w-10 h-10 flex items-center justify-center rounded-xl card-white" aria-label="Close"><iconify-icon icon="lucide:x" width="20" class="text-stone-700"></iconify-icon></button>
+    <a href="#about" class="mobile-link text-lg text-stone-600 hover:text-stone-900 transition-colors">About</a>
+    <a href="#experience" class="mobile-link text-lg text-stone-600 hover:text-stone-900 transition-colors">Experience</a>
+    <a href="#skills" class="mobile-link text-lg text-stone-600 hover:text-stone-900 transition-colors">Skills</a>
+    <a href="#projects" class="mobile-link text-lg text-stone-600 hover:text-stone-900 transition-colors">Projects</a>
+    <a href="#certifications" class="mobile-link text-lg text-stone-600 hover:text-stone-900 transition-colors">Credentials</a>
+    <a href="#contact" class="mt-4 px-5 py-3 btn-primary text-sm rounded-full text-center">Get in Touch</a>
+  </div>
+  <div id="menuOverlay" class="fixed inset-0 bg-black/20 z-[55] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <!-- HERO -->
+  <section id="hero" class="relative min-h-screen flex items-center overflow-hidden grid-bg">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-1/4 right-1/4 w-[500px] h-[500px] bg-brand-lime opacity-[0.07] rounded-full blur-[120px]"></div>
+      <div class="absolute bottom-1/4 left-1/4 w-[400px] h-[400px] bg-blue-400 opacity-[0.05] rounded-full blur-[100px]"></div>
+    </div>
+    <div class="relative max-w-[1600px] mx-auto px-6 lg:px-12 pt-28 pb-16 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="anim-fade-up delay-100 inline-flex items-center gap-2 px-4 py-2 rounded-full card-white">
+            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+            <span class="text-xs font-medium text-stone-500 tracking-wide uppercase">Sqn Ldr (Retd.) — Open to Opportunities</span>
+          </div>
+          <p class="anim-fade-up delay-200 text-lg lg:text-xl text-stone-500 font-light italic tracking-tight">"I make decisions when it matters"</p>
+          <h1 class="anim-clip-in delay-300 font-display font-medium text-5xl lg:text-7xl xl:text-[88px] leading-none tracking-tighter text-stone-900 whitespace-nowrap">Manu KN</h1>
+          <div class="anim-fade-up delay-400">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-lime/15 border border-brand-lime/25">
+              <iconify-icon icon="lucide:graduation-cap" width="14" class="text-[#0a0a0a]"></iconify-icon>
+              <span class="text-sm font-semibold text-[#0a0a0a]">IIM Lucknow</span>
+            </span>
+          </div>
+          <p class="anim-fade-up delay-500 text-lg lg:text-xl text-stone-500 max-w-xl leading-relaxed">Project & Program Manager with 10+ years in <span class="text-stone-900 font-medium">Indian Air Force</span> — leading multi-million-dollar technical programs from concept to delivery.</p>
+          <div class="anim-fade-up delay-600 flex flex-wrap gap-4 pt-2">
+            <a href="#contact" class="group px-7 py-3.5 btn-primary text-sm rounded-full flex items-center gap-2">Let's Connect <iconify-icon icon="lucide:arrow-right" width="16" class="transition-transform duration-300 group-hover:translate-x-1"></iconify-icon></a>
+            <a href="#experience" class="px-7 py-3.5 text-sm font-medium text-stone-600 rounded-full border border-stone-200 hover:border-stone-400 hover:bg-white hover:text-stone-900 transition-all duration-300">View Experience</a>
+          </div>
+          <div class="anim-fade-up delay-700 flex flex-wrap gap-8 pt-6 border-t border-stone-200 mt-6">
+            <div><div class="text-2xl lg:text-3xl font-display font-bold text-stone-900"><span class="counter" data-target="10">0</span>+</div><div class="text-xs text-stone-400 mt-1">Years Experience</div></div>
+            <div><div class="text-2xl lg:text-3xl font-display font-bold text-stone-900">$<span class="counter" data-target="2">0</span>B+</div><div class="text-xs text-stone-400 mt-1">Program Value</div></div>
+            <div><div class="text-2xl lg:text-3xl font-display font-bold text-stone-900"><span class="counter" data-target="8000">0</span>+</div><div class="text-xs text-stone-400 mt-1">Mission-Critical Hours</div></div>
+            <div><div class="text-2xl lg:text-3xl font-display font-bold text-stone-900"><span class="counter" data-target="400">0</span>+</div><div class="text-xs text-stone-400 mt-1">Personnel Led</div></div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 anim-fade-scale delay-500">
+          <div class="relative">
+            <div class="relative rounded-[32px] overflow-hidden aspect-[3/4] max-w-md mx-auto shadow-2xl">
+              <img src="profile_pic.png" alt="Manu KN" class="w-full h-full object-cover hero-photo" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
+              <div class="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur-md rounded-2xl p-4 shadow-lg" style="animation: float 6s ease-in-out infinite;">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-brand-lime/15 flex items-center justify-center"><iconify-icon icon="lucide:shield-check" width="20" class="text-[#0a0a0a]"></iconify-icon></div>
+                  <div><div class="text-sm font-semibold text-stone-900">IAF Veteran</div><div class="text-xs text-stone-500">Squadron Leader (Retd.)</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 anim-fade-up delay-1200">
+      <div class="flex flex-col items-center gap-2">
+        <span class="text-[10px] text-stone-400 uppercase tracking-widest">Scroll</span>
+        <div class="w-5 h-8 rounded-full border border-stone-300 flex justify-center pt-1.5"><div class="w-1 h-2 bg-stone-400 rounded-full animate-bounce"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="relative py-6 border-y border-stone-200 overflow-hidden bg-white">
+    <div class="flex whitespace-nowrap marquee-track">
+      <span class="inline-flex items-center gap-8 mx-4 text-sm text-stone-400 font-medium tracking-wide uppercase">
+        <span class="flex items-center gap-2"><iconify-icon icon="lucide:plane" width="14"></iconify-icon> Aviation</span><span>•</span>
+        <span class="flex items-center gap-2"><iconify-icon icon="lucide:shield" width="14"></iconify-icon> Defense</span><span>•</span>
+        <span class="flex items-center gap-2"><iconify-icon icon="lucide:target" width="14"></iconify-icon> Program Management</span><span>•</span>
+        <span class="flex items-center gap-2"><iconify-icon icon="lucide:git-branch" width="14"></iconify-icon> Agile & Waterfall</span><span>•</span>
+        <span class="flex items-center gap-2"><iconify-icon icon="lucide:users" width="14"></iconify-icon> Stakeholder Management</span><span>•</span>
+        <span class="flex items-center gap-2"><iconify-icon icon="lucide:bar-chart-3" width="14"></iconify-icon> EVM & Analytics</span><span>•</span>
+        <span class="flex items-center gap-2"><iconify-icon icon="lucide:database" width="14"></iconify-icon> Digital Transformation</span><span>•</span>
+        <span class="flex items-center gap-2"><iconify-icon icon="lucide:rocket" width="14"></iconify-icon> LCA Tejas</span><span>•</span>
+      </span>
+      <span class="inline-flex items-center gap-8 mx-4 text-sm text-stone-400 font-medium tracking-wide uppercase">
+        <span class="flex items-center gap-2"><iconify-icon icon="lucide:plane" width="14"></iconify-icon> Aviation</span><span>•</span>
+        <span class="flex items-center gap-2"><iconify-icon icon="lucide:shield" width="14"></iconify-icon> Defense</span><span>•</span>
+        <span class="flex items-center gap-2"><iconify-icon icon="lucide:target" width="14"></iconify-icon> Program Management</span><span>•</span>
+        <span class="flex items-center gap-2"><iconify-icon icon="lucide:git-branch" width="14"></iconify-icon> Agile & Waterfall</span><span>•</span>
+        <span class="flex items-center gap-2"><iconify-icon icon="lucide:users" width="14"></iconify-icon> Stakeholder Management</span><span>•</span>
+        <span class="flex items-center gap-2"><iconify-icon icon="lucide:bar-chart-3" width="14"></iconify-icon> EVM & Analytics</span><span>•</span>
+        <span class="flex items-center gap-2"><iconify-icon icon="lucide:database" width="14"></iconify-icon> Digital Transformation</span><span>•</span>
+        <span class="flex items-center gap-2"><iconify-icon icon="lucide:rocket" width="14"></iconify-icon> LCA Tejas</span><span>•</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="relative py-24 lg:py-32 section-alt">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <div class="lg:col-span-4 reveal">
+          <div class="lg:sticky lg:top-32">
+            <span class="text-xs font-medium text-[#0a0a0a] bg-brand-lime/20 px-3 py-1 rounded-full uppercase tracking-widest">01 — About</span>
+            <h2 class="font-display font-medium text-3xl lg:text-5xl tracking-tight text-stone-900 mt-4 leading-tight">Bridging strategy<br/>& execution</h2>
+          </div>
+        </div>
+        <div class="lg:col-span-8 space-y-8 reveal" style="transition-delay:0.2s">
+          <p class="text-lg text-stone-600 leading-relaxed">Results-driven Program Manager with <span class="text-stone-900 font-medium">10+ years of experience</span> leading high-stakes, multi-million-dollar technical programs and operational portfolios in the <span class="text-stone-900 font-medium">Indian Air Force</span>. Proven expertise in establishing end-to-end operating models, managing complex technical dependencies, and driving cross-functional initiatives from concept to delivery.</p>
+          <p class="text-stone-500 leading-relaxed">Expert in implementing Agile & Waterfall frameworks and leveraging data analytics to drive continuous improvement and stakeholder alignment. A proven leader with a track record of bridging the gap between technical engineering teams and business stakeholders to ensure mission success. Currently pursuing Management Program at <span class="text-stone-900 font-medium">IIM Lucknow</span>.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+            <div class="card-white-hover rounded-2xl p-5 tag-hover cursor-default">
+              <div class="flex items-center gap-3 mb-3"><div class="w-9 h-9 rounded-lg bg-brand-lime/15 flex items-center justify-center"><iconify-icon icon="lucide:shield" width="16" class="text-[#0a0a0a]"></iconify-icon></div><span class="text-xs text-stone-400 uppercase tracking-wide">Service</span></div>
+              <div class="text-stone-900 font-medium">Squadron Leader (Retd.)</div><div class="text-xs text-stone-400 mt-1">Indian Air Force — 10 Years</div>
+            </div>
+            <div class="card-white-hover rounded-2xl p-5 tag-hover cursor-default">
+              <div class="flex items-center gap-3 mb-3"><div class="w-9 h-9 rounded-lg bg-brand-lime/15 flex items-center justify-center"><iconify-icon icon="lucide:briefcase" width="16" class="text-[#0a0a0a]"></iconify-icon></div><span class="text-xs text-stone-400 uppercase tracking-wide">Seeking</span></div>
+              <div class="text-stone-900 font-medium">Program/Project Manager/TPM and Product Owner</div>
+            </div>
+            <div class="card-white-hover rounded-2xl p-5 tag-hover cursor-default">
+              <div class="flex items-center gap-3 mb-3"><div class="w-9 h-9 rounded-lg bg-brand-lime/15 flex items-center justify-center"><iconify-icon icon="lucide:graduation-cap" width="16" class="text-[#0a0a0a]"></iconify-icon></div><span class="text-xs text-stone-400 uppercase tracking-wide">Education</span></div>
+              <div class="text-stone-900 font-medium">IIM Lucknow (Ongoing)</div><div class="text-xs text-stone-400 mt-1">Supply Chain & Operations Management</div>
+            </div>
+            <div class="card-white-hover rounded-2xl p-5 tag-hover cursor-default">
+              <div class="flex items-center gap-3 mb-3"><div class="w-9 h-9 rounded-lg bg-brand-lime/15 flex items-center justify-center"><iconify-icon icon="lucide:award" width="16" class="text-[#0a0a0a]"></iconify-icon></div><span class="text-xs text-stone-400 uppercase tracking-wide">Credentials</span></div>
+              <div class="text-stone-900 font-medium">PMP®, PSM-I®, LSSGB</div><div class="text-xs text-stone-400 mt-1">PMI | Scrum.org | AIGPE</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="relative py-24 lg:py-32">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+      <div class="mb-16 reveal">
+        <span class="text-xs font-medium text-[#0a0a0a] bg-brand-lime/20 px-3 py-1 rounded-full uppercase tracking-widest">02 — Experience</span>
+        <h2 class="font-display font-medium text-3xl lg:text-5xl tracking-tight text-stone-900 mt-4">Military Career</h2>
+        <p class="text-stone-500 mt-4 max-w-2xl">A decade of progressive leadership in the Indian Air Force — from technical operations to strategic program management at Air Headquarters.</p>
+      </div>
+      <div class="relative max-w-4xl">
+        <div class="timeline-line"></div>
+        <div class="relative pl-14 pb-16 reveal">
+          <div class="timeline-dot"></div>
+          <div class="card-white spotlight-card rounded-[24px] p-6 lg:p-8 hover:shadow-lg transition-all duration-300">
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+              <div><h3 class="font-display font-semibold text-xl text-stone-900">Program Manager</h3><p class="text-[#0a0a0a] bg-brand-lime/15 text-sm font-medium mt-1 px-2 py-0.5 rounded inline-block">Air HQ — Interim Special Assignment</p><p class="text-stone-400 text-xs mt-1">Indian Air Force</p></div>
+              <span class="px-3 py-1 rounded-full text-[10px] font-medium bg-brand-lime/15 text-[#0a0a0a] border border-brand-lime/20">Jan – Sep 2025</span>
+            </div>
+            <ul class="text-stone-600 text-sm leading-relaxed space-y-3 mb-4">
+              <li class="flex gap-2"><span class="text-brand-lime-dark mt-0.5 flex-shrink-0 font-bold">›</span> Spearheaded the initial phase of a <span class="text-stone-900 font-medium">$2B aircraft procurement program</span>. Conducted comprehensive vendor evaluations, establishing foundational governance.</li>
+              <li class="flex gap-2"><span class="text-brand-lime-dark mt-0.5 flex-shrink-0 font-bold">›</span> Served as SME for a <span class="text-stone-900 font-medium">$150M leasing contract</span> with a US-based vendor. Defined technical acceptance criteria to pre-emptively manage dependencies.</li>
+              <li class="flex gap-2"><span class="text-brand-lime-dark mt-0.5 flex-shrink-0 font-bold">›</span> Architected end-to-end induction roadmap for leased assets across engineering and operations teams for seamless operational readiness.</li>
+            </ul>
+            <div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">$2B Procurement</span><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">Vendor Evaluation</span><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">Strategic Roadmap</span><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">Capacity Planning</span></div>
+            <div class="mt-4 pt-4 border-t border-stone-100 flex flex-wrap gap-6"><div><div class="text-xs text-stone-400">Program Value</div><div class="text-stone-900 font-semibold text-sm">$2B+</div></div><div><div class="text-xs text-stone-400">Lease Contract</div><div class="text-stone-900 font-semibold text-sm">$150M</div></div><div><div class="text-xs text-stone-400">Level</div><div class="text-brand-lime-dark font-semibold text-sm">Air HQ</div></div></div>
+          </div>
+        </div>
+        <div class="relative pl-14 pb-16 reveal" style="transition-delay:0.15s">
+          <div class="timeline-dot"></div>
+          <div class="card-white spotlight-card rounded-[24px] p-6 lg:p-8 hover:shadow-lg transition-all duration-300">
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+              <div><h3 class="font-display font-semibold text-xl text-stone-900">Senior Project Manager</h3><p class="text-[#0a0a0a] bg-brand-lime/15 text-sm font-medium mt-1 px-2 py-0.5 rounded inline-block">Agra</p><p class="text-stone-400 text-xs mt-1">Indian Air Force</p></div>
+              <span class="px-3 py-1 rounded-full text-[10px] font-medium bg-stone-100 text-stone-600 border border-stone-200">Jan 2021 – Jan 2026</span>
+            </div>
+            <ul class="text-stone-600 text-sm leading-relaxed space-y-3 mb-4">
+              <li class="flex gap-2"><span class="text-brand-lime-dark mt-0.5 flex-shrink-0 font-bold">›</span> Planned & executed <span class="text-stone-900 font-medium">8,000+ hours of mission-critical operations</span> — <span class="text-brand-lime-dark font-medium">100% mission success</span>.</li>
+              <li class="flex gap-2"><span class="text-brand-lime-dark mt-0.5 flex-shrink-0 font-bold">›</span> Led organization-wide transformation to redesign selection criteria by influencing senior leadership.</li>
+              <li class="flex gap-2"><span class="text-brand-lime-dark mt-0.5 flex-shrink-0 font-bold">›</span> Conducted <span class="text-stone-900 font-medium">Air-to-Air Refueling UAT with LCA Tejas</span> for nation-wide SOP formulation.</li>
+              <li class="flex gap-2"><span class="text-brand-lime-dark mt-0.5 flex-shrink-0 font-bold">›</span> Oversaw administration and personnel engagement for a <span class="text-stone-900 font-medium">unit of 400+</span>.</li>
+            </ul>
+            <div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">Mission Ops</span><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">LCA Tejas UAT</span><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">Org Transformation</span><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">Mentorship</span></div>
+            <div class="mt-4 pt-4 border-t border-stone-100 flex flex-wrap gap-6"><div><div class="text-xs text-stone-400">Ops Hours</div><div class="text-stone-900 font-semibold text-sm">8,000+</div></div><div><div class="text-xs text-stone-400">Mission Success</div><div class="text-brand-lime-dark font-semibold text-sm">100%</div></div><div><div class="text-xs text-stone-400">Team Size</div><div class="text-stone-900 font-semibold text-sm">400+</div></div></div>
+          </div>
+        </div>
+        <div class="relative pl-14 pb-16 reveal" style="transition-delay:0.3s">
+          <div class="timeline-dot"></div>
+          <div class="card-white spotlight-card rounded-[24px] p-6 lg:p-8 hover:shadow-lg transition-all duration-300">
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+              <div><h3 class="font-display font-semibold text-xl text-stone-900">Technical Project Manager</h3><p class="text-[#0a0a0a] bg-brand-lime/15 text-sm font-medium mt-1 px-2 py-0.5 rounded inline-block">Bhuj</p><p class="text-stone-400 text-xs mt-1">Indian Air Force</p></div>
+              <span class="px-3 py-1 rounded-full text-[10px] font-medium bg-stone-100 text-stone-600 border border-stone-200">Dec 2017 – Dec 2020</span>
+            </div>
+            <ul class="text-stone-600 text-sm leading-relaxed space-y-3 mb-4">
+              <li class="flex gap-2"><span class="text-brand-lime-dark mt-0.5 flex-shrink-0 font-bold">›</span> Built a specialized testing rig — <span class="text-brand-lime-dark font-medium">95% maintenance time reduction</span>, <span class="text-brand-lime-dark font-medium">66% manpower reduction</span>.</li>
+              <li class="flex gap-2"><span class="text-brand-lime-dark mt-0.5 flex-shrink-0 font-bold">›</span> Introduced activity mapping, PDM, Kanban — <span class="text-brand-lime-dark font-medium">30% efficiency improvement</span>, equipment availability <span class="text-stone-900 font-medium">50% → 85%</span>.</li>
+              <li class="flex gap-2"><span class="text-brand-lime-dark mt-0.5 flex-shrink-0 font-bold">›</span> Program-managed Gas Turbine Engine overhaul scaling — <span class="text-brand-lime-dark font-medium">4-year pipeline worth ₹48 Crores</span>.</li>
+            </ul>
+            <div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">Testing Rig</span><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">Kanban</span><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">Gas Turbine</span><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">Process Optimization</span></div>
+            <div class="mt-4 pt-4 border-t border-stone-100 flex flex-wrap gap-6"><div><div class="text-xs text-stone-400">Maint. Reduction</div><div class="text-brand-lime-dark font-semibold text-sm">95%</div></div><div><div class="text-xs text-stone-400">Efficiency Gain</div><div class="text-brand-lime-dark font-semibold text-sm">30%</div></div><div><div class="text-xs text-stone-400">Pipeline</div><div class="text-stone-900 font-semibold text-sm">₹48 Cr</div></div></div>
+          </div>
+        </div>
+        <div class="relative pl-14 reveal" style="transition-delay:0.45s">
+          <div class="timeline-dot"></div>
+          <div class="card-white spotlight-card rounded-[24px] p-6 lg:p-8 hover:shadow-lg transition-all duration-300">
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+              <div><h3 class="font-display font-semibold text-xl text-stone-900">IT & Digital Transformation</h3><p class="text-[#0a0a0a] bg-brand-lime/15 text-sm font-medium mt-1 px-2 py-0.5 rounded inline-block">Cross-Unit Responsibilities</p><p class="text-stone-400 text-xs mt-1">Indian Air Force</p></div>
+              <span class="px-3 py-1 rounded-full text-[10px] font-medium bg-stone-100 text-stone-600 border border-stone-200">2016 – 2026</span>
+            </div>
+            <ul class="text-stone-600 text-sm leading-relaxed space-y-3 mb-4">
+              <li class="flex gap-2"><span class="text-brand-lime-dark mt-0.5 flex-shrink-0 font-bold">›</span> Spearheaded Agile development of <span class="text-stone-900 font-medium">Enterprise Asset Management module</span> (E-MMS) — <span class="text-brand-lime-dark font-medium">100% adoption rate</span>.</li>
+              <li class="flex gap-2"><span class="text-brand-lime-dark mt-0.5 flex-shrink-0 font-bold">›</span> Managed IT asset management & cybersecurity for <span class="text-stone-900 font-medium">400+ users</span>, ensuring clear high-level audits.</li>
+              <li class="flex gap-2"><span class="text-brand-lime-dark mt-0.5 flex-shrink-0 font-bold">›</span> Ensured <span class="text-brand-lime-dark font-medium">99% uptime</span> through NOC coordination and incident response within SLAs.</li>
+              <li class="flex gap-2"><span class="text-brand-lime-dark mt-0.5 flex-shrink-0 font-bold">›</span> Delivered security awareness and social engineering prevention training per IAP 3903.</li>
+            </ul>
+            <div class="flex flex-wrap gap-2"><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">E-MMS</span><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">Cybersecurity</span><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">Agile Dev</span><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">99% Uptime</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="relative py-24 lg:py-32 section-alt">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+      <div class="mb-16 reveal">
+        <span class="text-xs font-medium text-[#0a0a0a] bg-brand-lime/20 px-3 py-1 rounded-full uppercase tracking-widest">03 — Expertise</span>
+        <h2 class="font-display font-medium text-3xl lg:text-5xl tracking-tight text-stone-900 mt-4">Core Competencies</h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-6 space-y-5 reveal">
+          <h3 class="text-sm font-semibold text-stone-500 uppercase tracking-wide mb-6">Project & Program Management</h3>
+          <div><div class="flex justify-between mb-2"><span class="text-sm text-stone-600">Project Lifecycle Management</span><span class="text-xs text-stone-400">96%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="96"></div></div></div>
+          <div><div class="flex justify-between mb-2"><span class="text-sm text-stone-600">Software Development Life Cycle (SDLC)</span><span class="text-xs text-stone-400">88%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div></div>
+          <div><div class="flex justify-between mb-2"><span class="text-sm text-stone-600">Supply Chain Design and Management</span><span class="text-xs text-stone-400">85%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div></div>
+          <div><div class="flex justify-between mb-2"><span class="text-sm text-stone-600">Strategic Planning & Roadmapping</span><span class="text-xs text-stone-400">94%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="94"></div></div></div>
+          <div><div class="flex justify-between mb-2"><span class="text-sm text-stone-600">Risk & Issue Mitigation</span><span class="text-xs text-stone-400">93%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="93"></div></div></div>
+          <div><div class="flex justify-between mb-2"><span class="text-sm text-stone-600">Stakeholder Engagement & Leadership</span><span class="text-xs text-stone-400">97%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="97"></div></div></div>
+          <div><div class="flex justify-between mb-2"><span class="text-sm text-stone-600">Budgeting & Resource Capacity Planning</span><span class="text-xs text-stone-400">91%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="91"></div></div></div>
+          <div><div class="flex justify-between mb-2"><span class="text-sm text-stone-600">Change Control & Dependency Management</span><span class="text-xs text-stone-400">92%</span></div><div class="skill-bar"><div class="skill-bar-fill" data-width="92"></div></div></div>
+        </div>
+        <div class="lg:col-span-6 space-y-5 reveal" style="transition-delay:0.2s">
+          <h3 class="text-sm font-semibold text-stone-500 uppercase tracking-wide mb-6">Domain & Technical Skills</h3>
+          <div class="card-white-hover rounded-2xl p-5 tag-hover"><div class="flex items-center gap-3 mb-3"><iconify-icon icon="lucide:plane" width="18" class="text-[#0a0a0a]"></iconify-icon><span class="text-stone-900 font-medium text-sm">Aviation & Defense</span></div><p class="text-stone-500 text-xs leading-relaxed">Aircraft procurement, missile systems, gas turbine engines, LCA Tejas UAT, air-to-air refueling, MRO</p></div>
+          <div class="card-white-hover rounded-2xl p-5 tag-hover"><div class="flex items-center gap-3 mb-3"><iconify-icon icon="lucide:git-branch" width="18" class="text-[#0a0a0a]"></iconify-icon><span class="text-stone-900 font-medium text-sm">Methodologies</span></div><p class="text-stone-500 text-xs leading-relaxed">Agile/Scrum, Waterfall, Kanban, PDM, Integrated Master Scheduling, Milestone Reviews, Lean Six Sigma</p></div>
+          <div class="card-white-hover rounded-2xl p-5 tag-hover"><div class="flex items-center gap-3 mb-3"><iconify-icon icon="lucide:crosshair" width="18" class="text-[#0a0a0a]"></iconify-icon><span class="text-stone-900 font-medium text-sm">Decision Making When Matters</span></div><p class="text-stone-500 text-xs leading-relaxed">High-stakes decision-making under pressure, data-driven analysis, rapid problem resolution, executive communication</p></div>
+          <div class="card-white-hover rounded-2xl p-5 tag-hover"><div class="flex items-center gap-3 mb-3"><iconify-icon icon="lucide:monitor" width="18" class="text-[#0a0a0a]"></iconify-icon><span class="text-stone-900 font-medium text-sm">Tools & Platforms</span></div><p class="text-stone-500 text-xs leading-relaxed">JIRA, Confluence, MS Project, Microsoft 365, SDLC toolchains, IT Asset Management, Network Operations</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="relative py-24 lg:py-32">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+      <div class="mb-16 reveal">
+        <span class="text-xs font-medium text-[#0a0a0a] bg-brand-lime/20 px-3 py-1 rounded-full uppercase tracking-widest">04 — Projects</span>
+        <h2 class="font-display font-medium text-3xl lg:text-5xl tracking-tight text-stone-900 mt-4">Key Programs Delivered</h2>
+        <p class="text-stone-500 mt-4 max-w-2xl">Highlights from major programs managed during my Air Force career.</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="reveal">
+          <div class="spotlight-card card-white rounded-[32px] overflow-hidden group hover:shadow-xl transition-all duration-500">
+            <div class="relative h-52 overflow-hidden"><img src="$150M.png" alt="$150M Aircraft Leasing" class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" /><div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent"></div><div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full text-[10px] font-semibold bg-brand-lime text-[#0a0a0a] uppercase tracking-wide">Flagship</span></div></div>
+            <div class="p-6"><h3 class="font-display font-semibold text-lg text-stone-900 mb-2">$150M Aircraft Leasing Program</h3><p class="text-stone-500 text-sm leading-relaxed mb-4">Served as SME for a $150M leasing contract with a US-based vendor. Defined technical acceptance criteria, architected the end-to-end induction roadmap managing complex dependencies for seamless operational readiness.</p><div class="flex flex-wrap gap-4 pt-4 border-t border-stone-100"><div><div class="text-[10px] text-stone-400 uppercase tracking-wide">Value</div><div class="text-stone-900 font-semibold text-sm">$150M</div></div><div><div class="text-[10px] text-stone-400 uppercase tracking-wide">Vendor</div><div class="text-stone-900 font-semibold text-sm">US-Based</div></div><div><div class="text-[10px] text-stone-400 uppercase tracking-wide">Status</div><div class="text-brand-lime-dark font-semibold text-sm">Roadmap Set</div></div></div></div>
+          </div>
+        </div>
+        <div class="reveal" style="transition-delay:0.15s">
+          <div class="spotlight-card card-white rounded-[32px] overflow-hidden group hover:shadow-xl transition-all duration-500">
+            <div class="relative h-52 overflow-hidden"><img src="emms.jpg" alt="E-MMS Digital Transformation" class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" /><div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent"></div></div>
+            <div class="p-6"><h3 class="font-display font-semibold text-lg text-stone-900 mb-2">E-MMS Digital Transformation</h3><p class="text-stone-500 text-sm leading-relaxed mb-4">Agile development of an Enterprise Asset Management software module for a missile system (part of AF-wide E-MMS Digital Transformation), achieving 100% adoption rate across the unit.</p><div class="flex flex-wrap gap-4 pt-4 border-t border-stone-100"><div><div class="text-[10px] text-stone-400 uppercase tracking-wide">Adoption</div><div class="text-brand-lime-dark font-semibold text-sm">100%</div></div><div><div class="text-[10px] text-stone-400 uppercase tracking-wide">Approach</div><div class="text-stone-900 font-semibold text-sm">Agile</div></div><div><div class="text-[10px] text-stone-400 uppercase tracking-wide">Scope</div><div class="text-stone-900 font-semibold text-sm">AF-Wide</div></div></div></div>
+          </div>
+        </div>
+        <div class="reveal" style="transition-delay:0.3s">
+          <div class="spotlight-card card-white rounded-[32px] overflow-hidden group hover:shadow-xl transition-all duration-500">
+            <div class="relative h-52 overflow-hidden"><img src="testing_rig.png" alt="Specialized Testing Rig" class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" /><div class="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent"></div><div class="absolute top-4 left-4"><span class="px-3 py-1 rounded-full text-[10px] font-semibold bg-white/90 text-stone-800 border border-stone-200 uppercase tracking-wide">Innovation</span></div></div>
+            <div class="p-6"><h3 class="font-display font-semibold text-lg text-stone-900 mb-2">Specialized Testing Rig Project</h3><p class="text-stone-500 text-sm leading-relaxed mb-4">Innovated and executed the build of a specialized testing rig — achieving 95% reduction in maintenance time and 66% reduction in manpower with clear ROI.</p><div class="flex flex-wrap gap-4 pt-4 border-t border-stone-100"><div><div class="text-[10px] text-stone-400 uppercase tracking-wide">Time Saved</div><div class="text-brand-lime-dark font-semibold text-sm">95%</div></div><div><div class="text-[10px] text-stone-400 uppercase tracking-wide">Manpower</div><div class="text-brand-lime-dark font-semibold text-sm">-66%</div></div><div><div class="text-[10px] text-stone-400 uppercase tracking-wide">Status</div><div class="text-stone-900 font-semibold text-sm">Delivered</div></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+        <div class="reveal"><div class="spotlight-card card-white rounded-[32px] p-6 lg:p-8 hover:shadow-lg transition-all duration-500"><div class="flex items-start gap-5"><div class="w-14 h-14 rounded-2xl bg-brand-lime/15 flex items-center justify-center flex-shrink-0"><iconify-icon icon="lucide:settings" width="24" class="text-[#0a0a0a]"></iconify-icon></div><div><h3 class="font-display font-semibold text-lg text-stone-900 mb-2">Gas Turbine Engine Overhaul Scaling</h3><p class="text-stone-500 text-sm leading-relaxed mb-4">Program-managed overhaul scaling with an external vendor — established repeatable processes and generated a 4-year work pipeline worth ₹48 Crores.</p><div class="flex flex-wrap gap-4"><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">₹48 Cr Pipeline</span><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">4-Year Horizon</span><span class="px-3 py-1 rounded-full text-[11px] text-brand-lime-dark border border-brand-lime/25 bg-brand-lime/10">Vendor Partnered</span></div></div></div></div></div>
+        <div class="reveal" style="transition-delay:0.15s"><div class="spotlight-card card-white rounded-[32px] p-6 lg:p-8 hover:shadow-lg transition-all duration-500"><div class="flex items-start gap-5"><div class="w-14 h-14 rounded-2xl bg-brand-lime/15 flex items-center justify-center flex-shrink-0"><iconify-icon icon="lucide:fuel" width="24" class="text-[#0a0a0a]"></iconify-icon></div><div><h3 class="font-display font-semibold text-lg text-stone-900 mb-2">LCA Tejas Air-to-Air Refueling UAT</h3><p class="text-stone-500 text-sm leading-relaxed mb-4">Conducted critical Air-to-Air Refueling field trials with the indigenous LCA Tejas fighter, preparing detailed reports for nation-wide SOP implementation.</p><div class="flex flex-wrap gap-4"><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">LCA Tejas</span><span class="px-3 py-1 rounded-full text-[11px] text-stone-500 border border-stone-200 bg-stone-50">UAT Trials</span><span class="px-3 py-1 rounded-full text-[11px] text-brand-lime-dark border border-brand-lime/25 bg-brand-lime/10">SOP Formulation</span></div></div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications" class="relative py-24 lg:py-32 section-alt">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+      <div class="mb-16 reveal">
+        <span class="text-xs font-medium text-[#0a0a0a] bg-brand-lime/20 px-3 py-1 rounded-full uppercase tracking-widest">05 — Credentials</span>
+        <h2 class="font-display font-medium text-3xl lg:text-5xl tracking-tight text-stone-900 mt-4">Certifications & Education</h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div class="space-y-4 reveal">
+          <h3 class="text-sm font-semibold text-stone-500 uppercase tracking-wide mb-6 flex items-center gap-2"><iconify-icon icon="lucide:award" width="16" class="text-[#0a0a0a]"></iconify-icon>Professional Certifications</h3>
+          <div class="card-white-hover rounded-2xl p-5 tag-hover flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-brand-lime/15 flex items-center justify-center flex-shrink-0"><span class="text-[#0a0a0a] font-display font-bold text-sm">PMP</span></div><div><div class="text-stone-900 font-medium text-sm">Project Management Professional</div><div class="text-xs text-stone-400 mt-0.5">Project Management Institute (PMI)</div></div></div>
+          <div class="card-white-hover rounded-2xl p-5 tag-hover flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-brand-lime/15 flex items-center justify-center flex-shrink-0"><span class="text-[#0a0a0a] font-display font-bold text-[11px]">PSM</span></div><div><div class="text-stone-900 font-medium text-sm">Professional Scrum Master I (PSM-I)</div><div class="text-xs text-stone-400 mt-0.5">Scrum.org</div></div></div>
+          <div class="card-white-hover rounded-2xl p-5 tag-hover flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-brand-lime/15 flex items-center justify-center flex-shrink-0"><span class="text-[#0a0a0a] font-display font-bold text-[10px]">LSS</span></div><div><div class="text-stone-900 font-medium text-sm">Lean Six Sigma Green Belt</div><div class="text-xs text-stone-400 mt-0.5">AIGPE</div></div></div>
+          <div class="card-white-hover rounded-2xl p-5 tag-hover flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-brand-lime/15 flex items-center justify-center flex-shrink-0"><iconify-icon icon="lucide:building-2" width="18" class="text-[#0a0a0a]"></iconify-icon></div><div><div class="text-stone-900 font-medium text-sm">Advanced Corporate Strategy</div><div class="text-xs text-stone-400 mt-0.5">IIM Bengaluru (Online)</div></div></div>
+          <div class="card-white-hover rounded-2xl p-5 tag-hover flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-brand-lime/15 flex items-center justify-center flex-shrink-0"><iconify-icon icon="lucide:cpu" width="18" class="text-[#0a0a0a]"></iconify-icon></div><div><div class="text-stone-900 font-medium text-sm">Information Technology Management</div><div class="text-xs text-stone-400 mt-0.5">IIM Bengaluru (Online)</div></div></div>
+          <div class="card-white-hover rounded-2xl p-5 tag-hover flex items-center gap-4"><div class="w-12 h-12 rounded-xl bg-brand-lime/15 flex items-center justify-center flex-shrink-0"><iconify-icon icon="lucide:code" width="18" class="text-[#0a0a0a]"></iconify-icon></div><div><div class="text-stone-900 font-medium text-sm">SDLC & JIRA Courses</div><div class="text-xs text-stone-400 mt-0.5">Udemy</div></div></div>
+        </div>
+        <div class="space-y-4 reveal" style="transition-delay:0.2s">
+          <h3 class="text-sm font-semibold text-stone-500 uppercase tracking-wide mb-6 flex items-center gap-2"><iconify-icon icon="lucide:graduation-cap" width="16" class="text-[#0a0a0a]"></iconify-icon>Education</h3>
+          <div class="card-white spotlight-card rounded-[24px] p-6 hover:shadow-lg transition-all duration-300 relative overflow-hidden"><div class="absolute top-4 right-4"><span class="px-3 py-1 rounded-full text-[10px] font-semibold bg-brand-lime/15 text-[#0a0a0a] border border-brand-lime/20">Ongoing</span></div><div class="flex items-start gap-4"><div class="w-12 h-12 rounded-xl bg-brand-lime/15 flex items-center justify-center flex-shrink-0"><iconify-icon icon="lucide:book-open" width="20" class="text-[#0a0a0a]"></iconify-icon></div><div><div class="text-stone-900 font-semibold">Supply Chain & Operations Management</div><div class="text-brand-lime-dark text-sm mt-1 font-medium">IIM Lucknow</div><div class="text-xs text-stone-400 mt-2">Management Program focused on supply chain strategy and global operations excellence.</div></div></div></div>
+          <div class="card-white spotlight-card rounded-[24px] p-6 hover:shadow-lg transition-all duration-300"><div class="flex items-start gap-4"><div class="w-12 h-12 rounded-xl bg-brand-lime/15 flex items-center justify-center flex-shrink-0"><iconify-icon icon="lucide:plane" width="20" class="text-[#0a0a0a]"></iconify-icon></div><div><div class="text-stone-900 font-semibold">PG Diploma in Aeronautical Engineering</div><div class="text-brand-lime-dark text-sm mt-1 font-medium">Air Force Technical College, VTU, Karnataka</div><div class="text-xs text-stone-400 mt-2">Specialized aeronautical engineering through IAF technical training. 2017.</div></div></div></div>
+          <div class="card-white spotlight-card rounded-[24px] p-6 hover:shadow-lg transition-all duration-300"><div class="flex items-start gap-4"><div class="w-12 h-12 rounded-xl bg-brand-lime/15 flex items-center justify-center flex-shrink-0"><iconify-icon icon="lucide:cog" width="20" class="text-[#0a0a0a]"></iconify-icon></div><div><div class="text-stone-900 font-semibold">B.E. — Mechanical Engineering</div><div class="text-brand-lime-dark text-sm mt-1 font-medium">National Institute of Engineering, Mysore</div><div class="text-xs text-stone-400 mt-2">2011 – 2015</div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT -->
+  <section id="impact" class="relative py-24 lg:py-32">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+      <div class="mb-16 reveal">
+        <span class="text-xs font-medium text-[#0a0a0a] bg-brand-lime/20 px-3 py-1 rounded-full uppercase tracking-widest">06 — Impact</span>
+        <h2 class="font-display font-medium text-3xl lg:text-5xl tracking-tight text-stone-900 mt-4">Results That Matter</h2>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+        <div class="reveal card-white rounded-[24px] p-6 lg:p-8 text-center hover:shadow-xl transition-all duration-300 pulse-glow-card"><div class="text-4xl lg:text-5xl font-display font-bold text-stone-900 mb-2"><span class="counter" data-target="95">0</span>%</div><div class="text-xs text-stone-500 uppercase tracking-wide">Maintenance Time Reduction</div></div>
+        <div class="reveal card-white rounded-[24px] p-6 lg:p-8 text-center hover:shadow-xl transition-all duration-300" style="transition-delay:0.1s"><div class="text-4xl lg:text-5xl font-display font-bold text-stone-900 mb-2">&#8377;<span class="counter" data-target="48">0</span>Cr</div><div class="text-xs text-stone-500 uppercase tracking-wide">Pipeline Generated</div></div>
+        <div class="reveal card-white rounded-[24px] p-6 lg:p-8 text-center hover:shadow-xl transition-all duration-300" style="transition-delay:0.2s"><div class="text-4xl lg:text-5xl font-display font-bold text-stone-900 mb-2"><span class="counter" data-target="30">0</span>%</div><div class="text-xs text-stone-500 uppercase tracking-wide">Efficiency Improvement</div></div>
+        <div class="reveal card-white rounded-[24px] p-6 lg:p-8 text-center hover:shadow-xl transition-all duration-300" style="transition-delay:0.3s"><div class="text-4xl lg:text-5xl font-display font-bold text-stone-900 mb-2"><span class="counter" data-target="99">0</span>%</div><div class="text-xs text-stone-500 uppercase tracking-wide">System Uptime</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="relative py-24 lg:py-32 section-alt">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <div class="lg:col-span-5 reveal">
+          <span class="text-xs font-medium text-[#0a0a0a] bg-brand-lime/20 px-3 py-1 rounded-full uppercase tracking-widest">07 — Contact</span>
+          <h2 class="font-display font-medium text-3xl lg:text-5xl tracking-tight text-stone-900 mt-4 leading-tight">Let's discuss<br/>your next program</h2>
+          <p class="text-stone-500 mt-6 leading-relaxed">Actively seeking Program Manager and Project Manager roles. Whether you have an opportunity or want to connect — I'd love to hear from you.</p>
+          <div class="space-y-4 mt-8">
+            <a href="mailto:manuhegde.veteran@gmail.com" class="flex items-center gap-3 text-stone-500 hover:text-stone-900 transition-colors group"><div class="w-10 h-10 rounded-xl bg-stone-100 flex items-center justify-center group-hover:bg-brand-lime/15 transition-colors"><iconify-icon icon="lucide:mail" width="16" class="text-[#0a0a0a]"></iconify-icon></div><span class="text-sm">manuhegde.veteran@gmail.com</span></a>
+            <a href="tel:+918762990510" class="flex items-center gap-3 text-stone-500 hover:text-stone-900 transition-colors group"><div class="w-10 h-10 rounded-xl bg-stone-100 flex items-center justify-center group-hover:bg-brand-lime/15 transition-colors"><iconify-icon icon="lucide:phone" width="16" class="text-[#0a0a0a]"></iconify-icon></div><span class="text-sm">+91-87629 90510</span></a>
+            <a href="https://www.linkedin.com/in/manuknhegde" target="_blank" class="flex items-center gap-3 text-stone-500 hover:text-stone-900 transition-colors group"><div class="w-10 h-10 rounded-xl bg-stone-100 flex items-center justify-center group-hover:bg-brand-lime/15 transition-colors"><iconify-icon icon="lucide:linkedin" width="16" class="text-[#0a0a0a]"></iconify-icon></div><span class="text-sm">linkedin.com/in/manuknhegde</span></a>
+            <div class="flex items-center gap-3 text-stone-500"><div class="w-10 h-10 rounded-xl bg-stone-100 flex items-center justify-center"><iconify-icon icon="lucide:map-pin" width="16" class="text-[#0a0a0a]"></iconify-icon></div><span class="text-sm">India — Open to Relocation</span></div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 reveal" style="transition-delay:0.2s">
+          <form id="contactForm" class="card-white rounded-[32px] p-6 lg:p-10 space-y-6 shadow-lg">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6"><div><label class="block text-xs text-stone-400 uppercase tracking-wide mb-2">Name</label><input type="text" required placeholder="Your name" class="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl text-stone-900 text-sm placeholder:text-stone-400 focus:outline-none focus:border-brand-lime focus:bg-white focus:ring-2 focus:ring-brand-lime/20 transition-all" /></div><div><label class="block text-xs text-stone-400 uppercase tracking-wide mb-2">Email</label><input type="email" required placeholder="your@email.com" class="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl text-stone-900 text-sm placeholder:text-stone-400 focus:outline-none focus:border-brand-lime focus:bg-white focus:ring-2 focus:ring-brand-lime/20 transition-all" /></div></div>
+            <div><label class="block text-xs text-stone-400 uppercase tracking-wide mb-2">Subject</label><input type="text" required placeholder="Opportunity / Inquiry" class="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl text-stone-900 text-sm placeholder:text-stone-400 focus:outline-none focus:border-brand-lime focus:bg-white focus:ring-2 focus:ring-brand-lime/20 transition-all" /></div>
+            <div><label class="block text-xs text-stone-400 uppercase tracking-wide mb-2">Message</label><textarea required rows="5" placeholder="Tell me about the opportunity..." class="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl text-stone-900 text-sm placeholder:text-stone-400 focus:outline-none focus:border-brand-lime focus:bg-white focus:ring-2 focus:ring-brand-lime/20 transition-all resize-none"></textarea></div>
+            <button type="submit" class="w-full sm:w-auto px-8 py-3.5 btn-primary text-sm rounded-full flex items-center gap-2">Send Message <iconify-icon icon="lucide:send" width="14"></iconify-icon></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="relative border-t border-stone-200 py-12 bg-white">
+    <div class="max-w-[1600px] mx-auto px-6 lg:px-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-stone-900 flex items-center justify-center"><span class="text-brand-lime font-display font-bold text-xs">MK</span></div><span class="font-display font-semibold text-stone-900 text-sm">Manu KN</span></div>
+        <div class="flex items-center gap-6"><a href="#about" class="text-xs text-stone-400 hover:text-stone-900 transition-colors">About</a><a href="#experience" class="text-xs text-stone-400 hover:text-stone-900 transition-colors">Experience</a><a href="#skills" class="text-xs text-stone-400 hover:text-stone-900 transition-colors">Skills</a><a href="#projects" class="text-xs text-stone-400 hover:text-stone-900 transition-colors">Projects</a><a href="#contact" class="text-xs text-stone-400 hover:text-stone-900 transition-colors">Contact</a></div>
+        <div class="text-xs text-stone-400">&copy; <span id="year"></span> Manu KN. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast fixed bottom-6 right-6 z-50 bg-white rounded-2xl p-4 flex items-center gap-3 max-w-sm shadow-2xl border border-stone-100">
+    <div class="w-8 h-8 rounded-full bg-brand-lime/15 flex items-center justify-center flex-shrink-0"><iconify-icon icon="lucide:check" width="16" class="text-[#0a0a0a]"></iconify-icon></div>
+    <div><div class="text-sm text-stone-900 font-medium">Message Sent!</div><div class="text-xs text-stone-400">I'll get back to you soon.</div></div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const menuClose = document.getElementById('menuClose');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuOverlay = document.getElementById('menuOverlay');
+    function openMenu() { mobileMenu.classList.add('open'); menuOverlay.style.opacity = '1'; menuOverlay.style.pointerEvents = 'auto'; document.body.style.overflow = 'hidden'; }
+    function closeMenu() { mobileMenu.classList.remove('open'); menuOverlay.style.opacity = '0'; menuOverlay.style.pointerEvents = 'none'; document.body.style.overflow = ''; }
+    menuToggle.addEventListener('click', openMenu);
+    menuClose.addEventListener('click', closeMenu);
+    menuOverlay.addEventListener('click', closeMenu);
+    document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', closeMenu));
+
+    // Navbar
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) { navbar.style.background = 'rgba(255,255,255,0.85)'; navbar.style.backdropFilter = 'blur(16px)'; navbar.style.borderBottom = '1px solid rgba(0,0,0,0.06)'; navbar.style.boxShadow = '0 1px 3px rgba(0,0,0,0.04)'; }
+      else { navbar.style.background = 'transparent'; navbar.style.backdropFilter = 'none'; navbar.style.borderBottom = 'none'; navbar.style.boxShadow = 'none'; }
+    });
+
+    // Active nav
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+      navLinks.forEach(l => { l.classList.remove('active'); if (l.getAttribute('href') === '#' + current) l.classList.add('active'); });
+    });
+
+    // Reveal on scroll
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Counter animation — using const/let so each closure captures its own variables
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counter = entry.target;
+          const target = parseInt(counter.dataset.target);
+          const start = performance.now();
+          function update(now) {
+            const p = Math.min((now - start) / 2000, 1);
+            counter.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target);
+            if (p < 1) requestAnimationFrame(update);
+            else counter.textContent = target;
+          }
+          requestAnimationFrame(update);
+          counterObserver.unobserve(counter);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.counter').forEach(c => counterObserver.observe(c));
+
+    // Skill bars
+    const skillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const bar = entry.target;
+          setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 200);
+          skillObserver.unobserve(bar);
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.skill-bar-fill').forEach(b => skillObserver.observe(b));
+
+    // Spotlight
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--mouse-y', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    // Contact
+    const contactForm = document.getElementById('contactForm');
+    const toast = document.getElementById('toast');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+      contactForm.reset();
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e) {
+        e.preventDefault();
+        const t = document.querySelector(this.getAttribute('href'));
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>
